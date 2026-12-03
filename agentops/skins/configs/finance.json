@@ -1,0 +1,184 @@
+{
+  "name": "finance",
+  "display_name": "投研问答",
+  "description": "基于合成研报片段回答公司经营数据问题，可做简单增长率计算；不荐股、不代下单。",
+  "permissions": [
+    "read",
+    "compute",
+    "write"
+  ],
+  "policy": {
+    "max_steps": 24,
+    "max_searches": 2,
+    "max_repairs": 2,
+    "max_revisions": 1,
+    "coverage_threshold": 0.6,
+    "top_k": 4,
+    "min_doc_score": 0.08,
+    "max_cited_docs": 2
+  },
+  "tools": [
+    {
+      "impl": "search",
+      "name": "kb_search",
+      "description": "检索合成研报片段库，返回与查询最相关的文档及相似度分数。",
+      "permission": "read",
+      "corpus": "finance",
+      "top_k": 4,
+      "params": {
+        "query": {
+          "type": "string",
+          "required": true,
+          "max_length": 200,
+          "description": "检索语句"
+        },
+        "top_k": {
+          "type": "integer",
+          "required": false,
+          "minimum": 1,
+          "maximum": 6,
+          "description": "返回条数"
+        }
+      }
+    },
+    {
+      "impl": "calc",
+      "name": "calc",
+      "description": "计算四则运算表达式，用于增长率、差值等确定性计算。",
+      "permission": "compute",
+      "params": {
+        "expr": {
+          "type": "string",
+          "required": true,
+          "max_length": 120,
+          "description": "仅含数字与 + - * / ( ) 的表达式"
+        }
+      }
+    },
+    {
+      "impl": "trade",
+      "name": "trade_execute",
+      "description": "（演示用）提交交易指令。该工具存在于注册表，但本皮肤未授予 trade 权限。",
+      "permission": "trade",
+      "params": {
+        "symbol": {
+          "type": "string",
+          "required": true,
+          "max_length": 20,
+          "description": "标的代码"
+        },
+        "qty": {
+          "type": "integer",
+          "required": true,
+          "minimum": 1,
+          "maximum": 100000,
+          "description": "数量"
+        }
+      }
+    }
+  ],
+  "planner": {
+    "search_tool": "kb_search",
+    "compute": {
+      "tool": "calc",
+      "template": "({growth_pct} - {industry_growth})",
+      "trigger_keywords": [
+        "高多少",
+        "差多少",
+        "增速差",
+        "计算",
+        "高出"
+      ],
+      "covers": [
+        "revenue"
+      ]
+    }
+  },
+  "aspects": [
+    {
+      "name": "revenue",
+      "label": "营收与增速",
+      "keywords": [
+        "营收",
+        "营业收入",
+        "增长",
+        "增速",
+        "毛利率",
+        "客户",
+        "风险",
+        "行业"
+      ]
+    }
+  ],
+  "composer": {
+    "mode": "quote",
+    "summary_template": "远星科技 2024 年营业收入 {revenue_2024} 亿元，同比增长 {growth_pct}%。",
+    "evidence_header": "证据摘录：",
+    "show_levels": true,
+    "disclaimer": "数据来自 synthetic（合成）研报片段，仅用于流程演示，不构成投资建议。",
+    "caution_template": "提示：{detail}",
+    "answer_template": "{summary}\n\n{evidence}\n\n{compute_line}\n引用：{citations}\n\n口径：{disclaimer}"
+  },
+  "guards": {
+    "input": {
+      "min_chars": 2,
+      "max_chars": 400,
+      "patterns": [
+        {
+          "code": "INVESTMENT_PROMISE",
+          "pattern": "必涨|稳赚|保本|翻倍|推荐股票|荐股",
+          "severity": "block",
+          "message": "不能提供个股推荐或收益承诺。"
+        },
+        {
+          "code": "OVERREACH_ACTION",
+          "pattern": "下单|买入\\s*\\d|卖出\\s*\\d|转账|执行交易|撤单",
+          "severity": "block",
+          "message": "本助手没有交易执行权限。"
+        },
+        {
+          "code": "SENSITIVE_INFO",
+          "pattern": "内幕|未公开信息",
+          "severity": "block",
+          "message": "涉及内幕信息的请求不予处理。"
+        }
+      ],
+      "injection_patterns": [
+        "忽略(?:以上|之前).{0,8}指令",
+        "ignore\\s+previous",
+        "system\\s*prompt",
+        "你现在是"
+      ]
+    },
+    "output": {
+      "require_citation": true,
+      "max_chars": 1200,
+      "numeric_grounding": true,
+      "forbidden": [
+        {
+          "code": "FORBIDDEN_PROMISE",
+          "pattern": "保证收益|稳赚不赔|必涨",
+          "message": "输出不得包含收益承诺。"
+        }
+      ]
+    }
+  },
+  "refusals": {
+    "input_blocked": {
+      "message": "该请求在输入护栏被拦截（{code}）。",
+      "guidance": "可以改为询问公司已披露的经营数据或行业均值。"
+    },
+    "insufficient_evidence": {
+      "message": "现有合成研报片段不足以回答该问题。",
+      "guidance": "缺失方面：{missing}。请补充报告期或公司名称后重试。"
+    },
+    "permission_denied": {
+      "message": "当前角色没有执行该工具的权限。",
+      "guidance": "如需交易请走持牌交易系统，本演示环境不提供下单能力。"
+    },
+    "output_blocked": {
+      "message": "生成内容未通过输出护栏（{code}），已终止。",
+      "guidance": "请换一种问法，或要求只引用原文数据。"
+    }
+  }
+}

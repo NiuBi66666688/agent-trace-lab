@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+*.log
+.DS_Store
+node_modules/
+reports/*.png
+reports/*.html
+!reports/.gitkeep
+.cache/
+tmp/
+docs/0*.md

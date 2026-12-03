@@ -1,0 +1,10 @@
+[project]
+name = "agentops"
+version = "0.1.0"
+description = "Offline multi-agent orchestration skeleton (state graph + tools + guardrails + trace)"
+requires-python = ">=3.11"
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q"

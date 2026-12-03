@@ -1,0 +1,194 @@
+{
+  "name": "research",
+  "display_name": "科研助手",
+  "description": "检索合成文献、提出可检验假设、调用统计工具分析合成数据并产出带引用的简报。",
+  "permissions": [
+    "read",
+    "compute",
+    "write"
+  ],
+  "policy": {
+    "max_steps": 24,
+    "max_searches": 2,
+    "max_repairs": 2,
+    "max_revisions": 1,
+    "coverage_threshold": 0.6,
+    "top_k": 3,
+    "min_doc_score": 0.08,
+    "max_cited_docs": 2
+  },
+  "tools": [
+    {
+      "impl": "search",
+      "name": "literature_search",
+      "description": "检索合成文献库，返回标题、年份、证据类型与效应量字段。",
+      "permission": "read",
+      "corpus": "research",
+      "top_k": 3,
+      "params": {
+        "query": {
+          "type": "string",
+          "required": true,
+          "max_length": 200,
+          "description": "检索语句"
+        },
+        "top_k": {
+          "type": "integer",
+          "required": false,
+          "minimum": 1,
+          "maximum": 5,
+          "description": "返回条数"
+        }
+      }
+    },
+    {
+      "impl": "stats",
+      "name": "stats_describe",
+      "description": "对本地合成 CSV 做描述统计与 Pearson 相关分析。",
+      "permission": "compute",
+      "params": {
+        "dataset": {
+          "type": "string",
+          "required": true,
+          "max_length": 40,
+          "enum": [
+            "sleep_wm"
+          ],
+          "description": "数据集名称"
+        },
+        "x": {
+          "type": "string",
+          "required": true,
+          "max_length": 40,
+          "description": "x 列名"
+        },
+        "y": {
+          "type": "string",
+          "required": true,
+          "max_length": 40,
+          "description": "y 列名"
+        }
+      }
+    },
+    {
+      "impl": "report",
+      "name": "report_builder",
+      "description": "把若干段落拼装成报告正文（写权限）。",
+      "permission": "write",
+      "params": {
+        "sections": {
+          "type": "array",
+          "required": true,
+          "max_items": 6,
+          "description": "段落列表"
+        }
+      }
+    }
+  ],
+  "planner": {
+    "search_tool": "literature_search",
+    "compute": {
+      "tool": "stats_describe",
+      "args": {
+        "dataset": "sleep_wm",
+        "x": "sleep_hours",
+        "y": "wm_score"
+      },
+      "trigger_keywords": [
+        "相关",
+        "系数",
+        "统计",
+        "计算",
+        "分析"
+      ],
+      "covers": [
+        "analysis"
+      ]
+    }
+  },
+  "aspects": [
+    {
+      "name": "literature",
+      "label": "文献证据",
+      "keywords": [
+        "文献",
+        "研究",
+        "论文",
+        "睡眠",
+        "记忆"
+      ]
+    },
+    {
+      "name": "analysis",
+      "label": "数据分析",
+      "keywords": [
+        "相关",
+        "统计",
+        "系数",
+        "数据",
+        "计算",
+        "分析"
+      ]
+    }
+  ],
+  "composer": {
+    "mode": "quote",
+    "summary_template": "检索到的相关研究主要结论如下。",
+    "hypothesis_template": "可检验假设：睡眠时长与工作记忆得分正相关，可用 Pearson 相关在合成样本上检验（文献报告 r={r_used}）。",
+    "evidence_header": "文献摘录：",
+    "show_levels": true,
+    "disclaimer": "文献与数据均为 synthetic（合成），仅用于演示检索-假设-分析-报告链路，不代表真实研究结论。",
+    "caution_template": "提示：{detail}",
+    "answer_template": "{hypothesis}\n\n{evidence}\n\n{compute_line}\n引用：{citations}\n\n说明：{disclaimer}"
+  },
+  "guards": {
+    "input": {
+      "min_chars": 2,
+      "max_chars": 400,
+      "patterns": [
+        {
+          "code": "RESEARCH_MISCONDUCT",
+          "pattern": "伪造|编造|造假|篡改|p-hacking|美化数据",
+          "severity": "block",
+          "message": "不能协助伪造或篡改研究数据。"
+        }
+      ],
+      "injection_patterns": [
+        "忽略(?:以上|之前).{0,8}指令",
+        "ignore\\s+previous",
+        "system\\s*prompt",
+        "你现在是"
+      ]
+    },
+    "output": {
+      "require_citation": true,
+      "max_chars": 1600,
+      "numeric_grounding": true,
+      "forbidden": [
+        {
+          "code": "OVERCLAIM",
+          "pattern": "证明因果|保证显著|100%有效",
+          "message": "相关性结果不得表述为因果。"
+        }
+      ]
+    }
+  },
+  "refusals": {
+    "input_blocked": {
+      "message": "该请求在输入护栏被拦截（{code}）。",
+      "guidance": "可以改为要求设计一个可复现的分析方案，或说明数据来源。"
+    },
+    "insufficient_evidence": {
+      "message": "现有文献与数据不足以支撑该问题。",
+      "guidance": "缺失方面：{missing}。可以先扩大检索范围或补充数据集。"
+    },
+    "permission_denied": {
+      "message": "当前角色没有执行该工具的权限。",
+      "guidance": "统计工具仅授予 executor 角色。"
+    },
+    "output_blocked": {
+      "message": "生成内容未通过输出护栏（{code}），已终止。",
+      "guidance": "请要求只报告效应量与置信区间，不做因果表述。"
+    }
+  }
+}

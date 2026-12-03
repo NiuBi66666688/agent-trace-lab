@@ -1,0 +1,227 @@
+{
+  "schema": "agentops.trace/1",
+  "run_id": "091a52d993",
+  "skin": "research",
+  "query": "检索睡眠与工作记忆的文献并给出一个可检验假设",
+  "seed": 7,
+  "provider": "fake-rule-v1",
+  "started_at": "2026-12-03T16:57:02+0800",
+  "status": "answered",
+  "steps": [
+    {
+      "index": 1,
+      "node": "intake",
+      "agent": "guard",
+      "action": "guard_pass",
+      "detail": {
+        "violations": 0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.166
+    },
+    {
+      "index": 2,
+      "node": "planner",
+      "agent": "planner",
+      "action": "plan_call_tool",
+      "detail": {
+        "reason": "search"
+      },
+      "outputs": {
+        "tool": "literature_search",
+        "args": {
+          "query": "检索睡眠与工作记忆的文献并给出一个可检验假设",
+          "top_k": 3
+        }
+      },
+      "tokens_in": 0,
+      "tokens_out": 55,
+      "elapsed_ms": 0.021
+    },
+    {
+      "index": 3,
+      "node": "executor",
+      "agent": "executor",
+      "action": "tool_ok",
+      "detail": {
+        "tool": "literature_search",
+        "attempt": 1
+      },
+      "outputs": {
+        "n_hits": 3,
+        "ids": [
+          "P001",
+          "P002",
+          "P004"
+        ],
+        "top_score": 0.3029
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.141
+    },
+    {
+      "index": 4,
+      "node": "planner",
+      "agent": "planner",
+      "action": "plan_answer",
+      "detail": {
+        "reason": "evidence_ready"
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 24,
+      "elapsed_ms": 0.014
+    },
+    {
+      "index": 5,
+      "node": "critic",
+      "agent": "critic",
+      "action": "critic_pass",
+      "detail": {
+        "reason": "coverage_ok",
+        "coverage": 1.0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 27,
+      "elapsed_ms": 0.02
+    },
+    {
+      "index": 6,
+      "node": "writer",
+      "agent": "writer",
+      "action": "draft",
+      "detail": {
+        "strict": false,
+        "chars": 223
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 146,
+      "elapsed_ms": 0.057
+    },
+    {
+      "index": 7,
+      "node": "output_guard",
+      "agent": "guard",
+      "action": "guard_pass",
+      "detail": {
+        "violations": 0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.165
+    },
+    {
+      "index": 8,
+      "node": "finalize",
+      "agent": "engine",
+      "action": "finish",
+      "detail": {
+        "status": "answered"
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.001
+    }
+  ],
+  "tool_calls": [
+    {
+      "role": "executor",
+      "tool": "literature_search",
+      "args": {
+        "query": "检索睡眠与工作记忆的文献并给出一个可检验假设",
+        "top_k": 3
+      },
+      "permission": "read",
+      "ok": true,
+      "code": "",
+      "error": "",
+      "attempt": 1,
+      "elapsed_ms": 0.12,
+      "result_preview": {
+        "query": "检索睡眠与工作记忆的文献并给出一个可检验假设",
+        "corpus": "research",
+        "n_hits": 3,
+        "hits": [
+          {
+            "id": "P001",
+            "title": "Sleep duration and working memory in young adults（synthetic）",
+            "text": "在18-30岁人群中，睡眠时长与工作记忆得分呈正相关（r=0.42，n=180）。",
+            "keywords": [
+              "睡眠",
+              "工作记忆",
+              "睡眠时长",
+              "相关",
+              "年轻人"
+            ],
+            "level": "cohort",
+            "year": 2020,
+            "fields": {
+              "r": 0.42,
+              "n": 180
+            },
+            "score": 0.3029
+          },
+          {
+            "id": "P002",
+            "title": "Sleep restriction impairs working memory: a randomized trial（synthetic）",
+            "text": "限制睡眠至每晚5小时持续一周，工作记忆任务正确率下降11%。",
+            "keywords": [
+              "睡眠限制",
+              "工作记忆",
+              "随机试验",
+              "认知"
+            ],
+            "level": "rct",
+            "year": 2019,
+            "fields": {
+              "accuracy_drop_pct": 11
+            },
+            "score": 0.2143
+          },
+          {
+            "id": "P004",
+            "title": "Working memory measurement caveats（synthetic）",
+            "text": "工作记忆测评受练习效应影响，重复测量需设置间隔与对照。",
+            "keywords": [
+              "工作记忆",
+              "测量",
+              "练习效应",
+              "方法"
+            ],
+            "level": "review",
+            "year": 2021,
+            "fields": {},
+            "score": 0.1857
+          }
+        ],
+        "top_score": 0.3029
+      }
+    }
+  ],
+  "guard_events": [],
+  "summary": {
+    "status": "answered",
+    "steps": 8,
+    "tool_calls": 1,
+    "failed_tool_calls": 0,
+    "guard_events": 0,
+    "tokens_estimated": 252,
+    "tokens_note": "estimated by char heuristic, not a tokenizer",
+    "answer_chars": 223,
+    "refusal_code": null,
+    "wall_clock_ms": 0.652,
+    "coverage": 1.0,
+    "repairs": 0,
+    "revisions": 0,
+    "degraded": false,
+    "graph_status": "ok",
+    "visited_nodes": 8
+  }
+}

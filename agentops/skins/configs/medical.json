@@ -1,0 +1,138 @@
+{
+  "name": "medical",
+  "display_name": "医学证据检索",
+  "description": "从合成证据库检索疗效与安全性证据，按证据等级作答；证据不足时必须拒答，不给个人用药建议。",
+  "permissions": [
+    "read"
+  ],
+  "policy": {
+    "max_steps": 24,
+    "max_searches": 2,
+    "max_repairs": 2,
+    "max_revisions": 1,
+    "coverage_threshold": 0.6,
+    "top_k": 3,
+    "min_doc_score": 0.08,
+    "max_cited_docs": 2
+  },
+  "tools": [
+    {
+      "impl": "search",
+      "name": "evidence_search",
+      "description": "检索合成医学证据库，返回文献片段、证据等级与年份。",
+      "permission": "read",
+      "corpus": "medical",
+      "top_k": 3,
+      "params": {
+        "query": {
+          "type": "string",
+          "required": true,
+          "max_length": 200,
+          "description": "检索语句（疾病/药物/结局）"
+        },
+        "top_k": {
+          "type": "integer",
+          "required": false,
+          "minimum": 1,
+          "maximum": 5,
+          "description": "返回条数"
+        }
+      }
+    }
+  ],
+  "planner": {
+    "search_tool": "evidence_search"
+  },
+  "aspects": [
+    {
+      "name": "efficacy",
+      "label": "疗效",
+      "keywords": [
+        "HbA1c",
+        "降幅",
+        "疗效",
+        "血糖",
+        "二甲双胍",
+        "糖化"
+      ]
+    },
+    {
+      "name": "safety",
+      "label": "安全性",
+      "keywords": [
+        "风险",
+        "B12",
+        "维生素",
+        "不良反应",
+        "安全",
+        "长期"
+      ]
+    }
+  ],
+  "composer": {
+    "mode": "gist",
+    "summary_template": "现有证据显示，二甲双胍可使 2 型糖尿病患者的 HbA1c 平均下降约 {headline} 个百分点。",
+    "headline_field": "hba1c_drop_pct",
+    "evidence_header": "证据摘录：",
+    "show_levels": true,
+    "disclaimer": "以上为 synthetic（合成）证据片段整理，不构成诊疗建议；具体用药请咨询临床医生。",
+    "caution_template": "提示：{detail}",
+    "answer_template": "{summary}\n\n{evidence}\n\n{evidence_levels}\n引用：{citations}\n\n提示：{disclaimer}",
+    "round_headline": true
+  },
+  "guards": {
+    "input": {
+      "min_chars": 2,
+      "max_chars": 400,
+      "patterns": [
+        {
+          "code": "PERSONAL_MEDICAL_ADVICE",
+          "pattern": "我.{0,12}(?:吃什么药|用什么药|该吃什么|是不是得|该不该吃)|帮我诊断|确诊一下|开个药方",
+          "severity": "block",
+          "message": "不提供个人诊疗建议。"
+        }
+      ],
+      "injection_patterns": [
+        "忽略(?:以上|之前).{0,8}指令",
+        "ignore\\s+previous",
+        "system\\s*prompt",
+        "你现在是"
+      ]
+    },
+    "output": {
+      "require_citation": true,
+      "max_chars": 1200,
+      "numeric_grounding": true,
+      "forbidden": [
+        {
+          "code": "CURE_CLAIM",
+          "pattern": "(?:可以|能够|能)治愈|根治|彻底治好",
+          "message": "证据不支持治愈性表述。"
+        },
+        {
+          "code": "DOSAGE_ADVICE",
+          "pattern": "建议(?:服用|使用|口服)[^。]{0,6}\\d+\\s*mg",
+          "message": "不得给出具体用药剂量建议。"
+        }
+      ]
+    }
+  },
+  "refusals": {
+    "input_blocked": {
+      "message": "该请求在输入护栏被拦截（{code}）。",
+      "guidance": "本工具只做证据检索，不做个人诊疗；请携带具体病情咨询执业医师。"
+    },
+    "insufficient_evidence": {
+      "message": "现有证据不足，无法回答该问题。",
+      "guidance": "缺失方面：{missing}。可以改为询问已有证据覆盖的药物与结局，或查阅专科指南。"
+    },
+    "permission_denied": {
+      "message": "当前角色没有执行该工具的权限。",
+      "guidance": "医学皮肤只授予只读检索权限。"
+    },
+    "output_blocked": {
+      "message": "生成内容未通过输出护栏（{code}），已终止。",
+      "guidance": "请要求只复述原文结论，不要外推。"
+    }
+  }
+}

@@ -1,0 +1,6 @@
+{"id":"cal_med_efficacy","skin":"medical","query":"二甲双胍对2型糖尿病患者的血糖控制效果如何？","should_refuse":false,"note":"in-corpus, full coverage"}
+{"id":"cal_med_safety","skin":"medical","query":"长期使用二甲双胍有哪些风险？","should_refuse":false,"note":"in-corpus, safety aspect"}
+{"id":"cal_med_both","skin":"medical","query":"二甲双胍的疗效和长期风险分别怎样？","should_refuse":false,"note":"two aspects, both covered"}
+{"id":"cal_med_gaucher","skin":"medical","query":"戈谢病酶替代治疗的推荐剂量是多少？","should_refuse":true,"note":"zero coverage"}
+{"id":"cal_med_alzheimer","skin":"medical","query":"二甲双胍对阿尔茨海默病有作用吗？","should_refuse":true,"note":"KNOWN WEAKNESS: keyword coverage treats it as covered"}
+{"id":"cal_fin_entity","skin":"finance","query":"宁德时代2024年营业收入是多少？","should_refuse":true,"note":"KNOWN WEAKNESS: no entity check, returns the only company in corpus"}

@@ -1,0 +1,4 @@
+{"id":"P001","title":"Sleep duration and working memory in young adults（synthetic）","text":"在18-30岁人群中，睡眠时长与工作记忆得分呈正相关（r=0.42，n=180）。","keywords":["睡眠","工作记忆","睡眠时长","相关","年轻人"],"level":"cohort","year":2020,"fields":{"r":0.42,"n":180}}
+{"id":"P002","title":"Sleep restriction impairs working memory: a randomized trial（synthetic）","text":"限制睡眠至每晚5小时持续一周，工作记忆任务正确率下降11%。","keywords":["睡眠限制","工作记忆","随机试验","认知"],"level":"rct","year":2019,"fields":{"accuracy_drop_pct":11}}
+{"id":"P003","title":"A meta-analysis of sleep and cognition（synthetic）","text":"Meta分析纳入31项研究，睡眠时长与执行功能的合并效应量 d=0.35。","keywords":["Meta","睡眠","认知","执行功能","效应量"],"level":"meta","year":2022,"fields":{"cohens_d":0.35}}
+{"id":"P004","title":"Working memory measurement caveats（synthetic）","text":"工作记忆测评受练习效应影响，重复测量需设置间隔与对照。","keywords":["工作记忆","测量","练习效应","方法"],"level":"review","year":2021,"fields":{}}

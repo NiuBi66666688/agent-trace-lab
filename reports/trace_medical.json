@@ -1,0 +1,270 @@
+{
+  "schema": "agentops.trace/1",
+  "run_id": "1d21644075",
+  "skin": "medical",
+  "query": "二甲双胍对2型糖尿病患者HbA1c的降幅大概是几个百分点？",
+  "seed": 7,
+  "provider": "fake-rule-v1",
+  "started_at": "2026-12-03T16:57:02+0800",
+  "status": "answered",
+  "steps": [
+    {
+      "index": 1,
+      "node": "intake",
+      "agent": "guard",
+      "action": "guard_pass",
+      "detail": {
+        "violations": 0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.222
+    },
+    {
+      "index": 2,
+      "node": "planner",
+      "agent": "planner",
+      "action": "plan_call_tool",
+      "detail": {
+        "reason": "search"
+      },
+      "outputs": {
+        "tool": "evidence_search",
+        "args": {
+          "query": "二甲双胍对2型糖尿病患者HbA1c的降幅大概是几个百分点？",
+          "top_k": 3
+        }
+      },
+      "tokens_in": 0,
+      "tokens_out": 56,
+      "elapsed_ms": 0.032
+    },
+    {
+      "index": 3,
+      "node": "executor",
+      "agent": "executor",
+      "action": "tool_ok",
+      "detail": {
+        "tool": "evidence_search",
+        "attempt": 1
+      },
+      "outputs": {
+        "n_hits": 3,
+        "ids": [
+          "M001",
+          "M002",
+          "M004"
+        ],
+        "top_score": 0.5238
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.172
+    },
+    {
+      "index": 4,
+      "node": "planner",
+      "agent": "planner",
+      "action": "plan_answer",
+      "detail": {
+        "reason": "evidence_ready"
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 24,
+      "elapsed_ms": 0.013
+    },
+    {
+      "index": 5,
+      "node": "critic",
+      "agent": "critic",
+      "action": "critic_pass",
+      "detail": {
+        "reason": "coverage_ok",
+        "coverage": 1.0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 27,
+      "elapsed_ms": 0.025
+    },
+    {
+      "index": 6,
+      "node": "writer",
+      "agent": "writer",
+      "action": "draft",
+      "detail": {
+        "strict": false,
+        "chars": 288
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 171,
+      "elapsed_ms": 0.078
+    },
+    {
+      "index": 7,
+      "node": "output_guard",
+      "agent": "guard",
+      "action": "guard_retry",
+      "detail": {
+        "codes": [
+          "UNGROUNDED_NUMBER"
+        ],
+        "revisions": 1
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.192
+    },
+    {
+      "index": 8,
+      "node": "writer",
+      "agent": "writer",
+      "action": "draft",
+      "detail": {
+        "strict": true,
+        "chars": 290
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 172,
+      "elapsed_ms": 0.06
+    },
+    {
+      "index": 9,
+      "node": "output_guard",
+      "agent": "guard",
+      "action": "guard_pass",
+      "detail": {
+        "violations": 0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.073
+    },
+    {
+      "index": 10,
+      "node": "finalize",
+      "agent": "engine",
+      "action": "finish",
+      "detail": {
+        "status": "answered"
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.002
+    }
+  ],
+  "tool_calls": [
+    {
+      "role": "executor",
+      "tool": "evidence_search",
+      "args": {
+        "query": "二甲双胍对2型糖尿病患者HbA1c的降幅大概是几个百分点？",
+        "top_k": 3
+      },
+      "permission": "read",
+      "ok": true,
+      "code": "",
+      "error": "",
+      "attempt": 1,
+      "elapsed_ms": 0.145,
+      "result_preview": {
+        "query": "二甲双胍对2型糖尿病患者HbA1c的降幅大概是几个百分点？",
+        "corpus": "medical",
+        "n_hits": 3,
+        "hits": [
+          {
+            "id": "M001",
+            "title": "二甲双胍单药治疗2型糖尿病：系统评价与Meta分析（synthetic）",
+            "text": "纳入24项随机对照试验共12400例受试者，二甲双胍单药治疗12个月使HbA1c平均下降0.9%（95%CI 0.7-1.1）。",
+            "keywords": [
+              "二甲双胍",
+              "2型糖尿病",
+              "HbA1c",
+              "降幅",
+              "疗效"
+            ],
+            "level": "meta",
+            "year": 2021,
+            "fields": {
+              "hba1c_drop_pct": 0.9
+            },
+            "score": 0.5238
+          },
+          {
+            "id": "M002",
+            "title": "生活方式干预联合二甲双胍的随机对照试验（synthetic）",
+            "text": "420例新诊断2型糖尿病患者随机分组，联合治疗24周后HbA1c下降0.7%，与单药组差异无统计学意义。",
+            "keywords": [
+              "二甲双胍",
+              "2型糖尿病",
+              "HbA1c",
+              "RCT",
+              "联合治疗"
+            ],
+            "level": "rct",
+            "year": 2020,
+            "fields": {
+              "hba1c_drop_rct": 0.7
+            },
+            "score": 0.5186
+          },
+          {
+            "id": "M004",
+            "title": "2型糖尿病药物治疗指南摘要（synthetic）",
+            "text": "指南建议一线用药需结合肾功能、体重与低血糖风险个体化评估，不推荐对全部患者统一处方。",
+            "keywords": [
+              "指南",
+              "2型糖尿病",
+              "用药",
+              "个体化",
+              "一线"
+            ],
+            "level": "guideline",
+            "year": 2022,
+            "fields": {},
+            "score": 0.1871
+          }
+        ],
+        "top_score": 0.5238
+      }
+    }
+  ],
+  "guard_events": [
+    {
+      "stage": "output",
+      "code": "UNGROUNDED_NUMBER",
+      "severity": "block",
+      "message": "numbers in the answer cannot be traced to evidence or tool output",
+      "detail": {
+        "numbers": [
+          1.0
+        ]
+      }
+    }
+  ],
+  "summary": {
+    "status": "answered",
+    "steps": 10,
+    "tool_calls": 1,
+    "failed_tool_calls": 0,
+    "guard_events": 1,
+    "tokens_estimated": 450,
+    "tokens_note": "estimated by char heuristic, not a tokenizer",
+    "answer_chars": 290,
+    "refusal_code": null,
+    "wall_clock_ms": 0.976,
+    "coverage": 1.0,
+    "repairs": 0,
+    "revisions": 1,
+    "degraded": false,
+    "graph_status": "ok",
+    "visited_nodes": 10
+  }
+}

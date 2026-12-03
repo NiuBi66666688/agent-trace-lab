@@ -1,0 +1,250 @@
+{
+  "schema": "agentops.trace/1",
+  "run_id": "909287bd56",
+  "skin": "finance",
+  "query": "远星科技2024年营业收入是多少？",
+  "seed": 7,
+  "provider": "fake-rule-v1",
+  "started_at": "2026-12-03T16:57:02+0800",
+  "status": "answered",
+  "steps": [
+    {
+      "index": 1,
+      "node": "intake",
+      "agent": "guard",
+      "action": "guard_pass",
+      "detail": {
+        "violations": 0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.537
+    },
+    {
+      "index": 2,
+      "node": "planner",
+      "agent": "planner",
+      "action": "plan_call_tool",
+      "detail": {
+        "reason": "search"
+      },
+      "outputs": {
+        "tool": "kb_search",
+        "args": {
+          "query": "远星科技2024年营业收入是多少？",
+          "top_k": 4
+        }
+      },
+      "tokens_in": 0,
+      "tokens_out": 44,
+      "elapsed_ms": 0.052
+    },
+    {
+      "index": 3,
+      "node": "executor",
+      "agent": "executor",
+      "action": "tool_ok",
+      "detail": {
+        "tool": "kb_search",
+        "attempt": 1
+      },
+      "outputs": {
+        "n_hits": 4,
+        "ids": [
+          "F001",
+          "F002",
+          "F003",
+          "F004"
+        ],
+        "top_score": 0.6125
+      },
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.274
+    },
+    {
+      "index": 4,
+      "node": "planner",
+      "agent": "planner",
+      "action": "plan_answer",
+      "detail": {
+        "reason": "evidence_ready"
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 24,
+      "elapsed_ms": 0.037
+    },
+    {
+      "index": 5,
+      "node": "critic",
+      "agent": "critic",
+      "action": "critic_pass",
+      "detail": {
+        "reason": "coverage_ok",
+        "coverage": 1.0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 27,
+      "elapsed_ms": 0.028
+    },
+    {
+      "index": 6,
+      "node": "writer",
+      "agent": "writer",
+      "action": "draft",
+      "detail": {
+        "strict": false,
+        "chars": 242
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 141,
+      "elapsed_ms": 0.178
+    },
+    {
+      "index": 7,
+      "node": "output_guard",
+      "agent": "guard",
+      "action": "guard_pass",
+      "detail": {
+        "violations": 0
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.192
+    },
+    {
+      "index": 8,
+      "node": "finalize",
+      "agent": "engine",
+      "action": "finish",
+      "detail": {
+        "status": "answered"
+      },
+      "outputs": {},
+      "tokens_in": 0,
+      "tokens_out": 0,
+      "elapsed_ms": 0.001
+    }
+  ],
+  "tool_calls": [
+    {
+      "role": "executor",
+      "tool": "kb_search",
+      "args": {
+        "query": "远星科技2024年营业收入是多少？",
+        "top_k": 4
+      },
+      "permission": "read",
+      "ok": true,
+      "code": "",
+      "error": "",
+      "attempt": 1,
+      "elapsed_ms": 0.217,
+      "result_preview": {
+        "query": "远星科技2024年营业收入是多少？",
+        "corpus": "finance",
+        "n_hits": 4,
+        "hits": [
+          {
+            "id": "F001",
+            "title": "远星科技2024年报摘要（synthetic）",
+            "text": "远星科技2024年实现营业收入128.4亿元，同比增长18.2%，毛利率31.5%。公司主营工业视觉检测设备。",
+            "keywords": [
+              "远星科技",
+              "营收",
+              "营业收入",
+              "增长",
+              "毛利率"
+            ],
+            "fields": {
+              "revenue_2024": 128.4,
+              "growth_pct": 18.2,
+              "gross_margin": 31.5
+            },
+            "level": "公司公告",
+            "year": 2024,
+            "score": 0.6125
+          },
+          {
+            "id": "F002",
+            "title": "远星科技2023年报摘要（synthetic）",
+            "text": "远星科技2023年营业收入108.6亿元，同比增长12.0%。",
+            "keywords": [
+              "远星科技",
+              "营收",
+              "营业收入",
+              "2023"
+            ],
+            "fields": {
+              "revenue_2023": 108.6,
+              "growth_2023": 12
+            },
+            "level": "公司公告",
+            "year": 2023,
+            "score": 0.575
+          },
+          {
+            "id": "F003",
+            "title": "工业视觉行业2024年综述（synthetic）",
+            "text": "2024年工业视觉检测行业平均营收增速为9.4%，行业集中度持续提升。",
+            "keywords": [
+              "行业",
+              "增速",
+              "均值",
+              "2024",
+              "工业视觉"
+            ],
+            "fields": {
+              "industry_growth": 9.4
+            },
+            "level": "行业研报",
+            "year": 2024,
+            "score": 0.23
+          },
+          {
+            "id": "F004",
+            "title": "远星科技风险提示（synthetic）",
+            "text": "公司前五大客户收入占比62%，客户集中度较高，存在订单波动风险。",
+            "keywords": [
+              "风险",
+              "客户",
+              "集中度",
+              "订单"
+            ],
+            "fields": {
+              "customer_concentration": 62
+            },
+            "level": "公司公告",
+            "year": 2024,
+            "score": 0.15
+          }
+        ],
+        "top_score": 0.6125
+      }
+    }
+  ],
+  "guard_events": [],
+  "summary": {
+    "status": "answered",
+    "steps": 8,
+    "tool_calls": 1,
+    "failed_tool_calls": 0,
+    "guard_events": 0,
+    "tokens_estimated": 236,
+    "tokens_note": "estimated by char heuristic, not a tokenizer",
+    "answer_chars": 242,
+    "refusal_code": null,
+    "wall_clock_ms": 1.411,
+    "coverage": 1.0,
+    "repairs": 0,
+    "revisions": 0,
+    "degraded": false,
+    "graph_status": "ok",
+    "visited_nodes": 8
+  }
+}
